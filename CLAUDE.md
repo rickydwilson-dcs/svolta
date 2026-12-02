@@ -14,124 +14,9 @@
 
 ---
 
-## Claude Skills Integration
+## Code Review
 
-This project uses the Claude Skills ecosystem located at `~/.claude-skills/`.
-
-### Skills Location
-
-```
-/Users/ricky/.claude-skills/
-├── agents/           # 30 specialized cs-* agents
-├── skills/           # Team skill packages with Python tools
-├── docs/             # Documentation and standards
-└── templates/        # Reusable templates
-```
-
----
-
-## Recommended Agents for Svolta
-
-### Primary Development Agents
-
-| Agent                   | Use Case                         | Type                   | Execution   |
-| ----------------------- | -------------------------------- | ---------------------- | ----------- |
-| `cs-fullstack-engineer` | End-to-end feature development   | Implementation (Green) | Coordinated |
-| `cs-frontend-engineer`  | React/Next.js components, UI/UX  | Implementation (Green) | Coordinated |
-| `cs-backend-engineer`   | API routes, Supabase integration | Implementation (Green) | Coordinated |
-
-### Quality & Review Agents
-
-| Agent                  | Use Case                      | Type          | Execution           |
-| ---------------------- | ----------------------------- | ------------- | ------------------- |
-| `cs-code-reviewer`     | Code quality assessment       | Quality (Red) | **Sequential only** |
-| `cs-qa-engineer`       | Test automation, E2E tests    | Quality (Red) | **Sequential only** |
-| `cs-security-engineer` | Security audits, OWASP checks | Quality (Red) | **Sequential only** |
-
-### Architecture & Planning Agents
-
-| Agent              | Use Case                           | Type                  | Execution   |
-| ------------------ | ---------------------------------- | --------------------- | ----------- |
-| `cs-architect`     | System design, patterns            | Coordination (Purple) | Lightweight |
-| `cs-ui-designer`   | Design tokens, component libraries | Strategic (Blue)      | Parallel    |
-| `cs-ux-researcher` | User flows, usability              | Strategic (Blue)      | Parallel    |
-
-### Product & Strategy Agents
-
-| Agent                    | Use Case                       | Type             | Execution |
-| ------------------------ | ------------------------------ | ---------------- | --------- |
-| `cs-product-manager`     | RICE prioritization, discovery | Strategic (Blue) | Parallel  |
-| `cs-agile-product-owner` | User stories, backlog grooming | Strategic (Blue) | Parallel  |
-
----
-
-## Agent Usage Examples
-
-### Feature Development
-
-```bash
-# Use fullstack engineer for complete features
-@cs-fullstack-engineer "Implement the DropZone component with drag-and-drop photo upload, HEIC conversion, and image scaling"
-
-# Use frontend engineer for UI components
-@cs-frontend-engineer "Build the AlignmentControls component with Apple-style segmented control using Radix UI"
-
-# Use backend engineer for API work
-@cs-backend-engineer "Create the usage tracking API routes with Supabase RPC integration"
-```
-
-### Code Review (Run Sequentially)
-
-```bash
-# IMPORTANT: Quality agents must run one at a time
-@cs-code-reviewer "Review the editor store implementation for best practices"
-
-# After code reviewer completes:
-@cs-qa-engineer "Generate Vitest tests for the alignment calculation logic"
-
-# After QA completes:
-@cs-security-engineer "Audit the auth flow for OWASP vulnerabilities"
-```
-
-### Architecture Decisions
-
-```bash
-@cs-architect "Design the state management architecture for the editor using Zustand"
-```
-
----
-
-## Execution Safety Rules
-
-### Safe - Parallel Execution (Strategic Agents)
-
-```bash
-# Can run 4-5 strategic agents together
-@cs-product-manager &
-@cs-ux-researcher &
-@cs-ui-designer &
-```
-
-### Safe - Coordinated Execution (Implementation Agents)
-
-```bash
-# Run 2-3 implementation agents with coordination
-@cs-frontend-engineer --component editor-canvas &
-@cs-backend-engineer --api usage-tracking &
-wait
-```
-
-### UNSAFE - Never Run Quality Agents in Parallel
-
-```bash
-# DANGEROUS - Will cause system overload
-@cs-qa-engineer &
-@cs-code-reviewer &
-@cs-security-engineer &
-# DON'T DO THIS
-```
-
-**Quality agents spawn multiple sub-processes (test runners, linters, scanners) that exhaust system resources.**
+Run `/review.code` (then `/fix.findings`). Svolta-specific review rules live in `.claude/review-agents.md`.
 
 ---
 
@@ -149,20 +34,20 @@ output/
 
 1. **Always save to output/** - Plans, audits, analysis, debug logs, and session notes go here
 2. **Use date prefixes** - Format: `YYYY-MM-DD_description.md`
-3. **Descriptive names** - Include agent name and task in filename
+3. **Descriptive names** - Include the task in the filename
 4. **Git-ignored** - All files are local-only (except README.md)
 
 ### Examples
 
 ```bash
 # Architecture planning
-output/2026-01-04_cs-architect-state-management-plan.md
+output/2026-01-04_state-management-plan.md
 
 # Security audit
-output/2026-01-04_cs-security-engineer-auth-audit.md
+output/2026-01-04_auth-audit.md
 
 # Code review
-output/2026-01-04_cs-code-reviewer-editor-store-review.md
+output/2026-01-04_editor-store-review.md
 
 # Implementation plan
 output/2026-01-04_landing-page-implementation-plan.md
@@ -289,50 +174,6 @@ Use `/commit.changes` to commit with proper workflow.
 **Documentation Files:** 26 markdown files in `docs/`
 **New Features:** Animated GIF export (3 styles), Background removal with @imgly/background-removal, Auth-aware marketing home page, PWA standalone support, Mobile-first navigation with AppTabBar
 **Documentation:** See `docs/` folder for technical documentation
-
----
-
-## Quick Reference
-
-### Agent Locations
-
-```
-/Users/ricky/.claude-skills/agents/engineering/cs-fullstack-engineer.md
-/Users/ricky/.claude-skills/agents/engineering/cs-frontend-engineer.md
-/Users/ricky/.claude-skills/agents/engineering/cs-backend-engineer.md
-/Users/ricky/.claude-skills/agents/engineering/cs-code-reviewer.md
-/Users/ricky/.claude-skills/agents/engineering/cs-qa-engineer.md
-/Users/ricky/.claude-skills/agents/engineering/cs-security-engineer.md
-/Users/ricky/.claude-skills/agents/engineering/cs-architect.md
-/Users/ricky/.claude-skills/agents/product/cs-ui-designer.md
-/Users/ricky/.claude-skills/agents/product/cs-ux-researcher.md
-/Users/ricky/.claude-skills/agents/product/cs-product-manager.md
-/Users/ricky/.claude-skills/agents/product/cs-agile-product-owner.md
-```
-
-### Skill Packages
-
-```
-/Users/ricky/.claude-skills/skills/engineering-team/senior-fullstack/
-/Users/ricky/.claude-skills/skills/engineering-team/senior-frontend/
-/Users/ricky/.claude-skills/skills/engineering-team/senior-backend/
-/Users/ricky/.claude-skills/skills/engineering-team/code-reviewer/
-/Users/ricky/.claude-skills/skills/engineering-team/senior-qa/
-/Users/ricky/.claude-skills/skills/engineering-team/senior-security/
-/Users/ricky/.claude-skills/skills/engineering-team/senior-architect/
-/Users/ricky/.claude-skills/skills/product-team/ui-design-system/
-/Users/ricky/.claude-skills/skills/product-team/ux-researcher-designer/
-/Users/ricky/.claude-skills/skills/product-team/product-manager-toolkit/
-/Users/ricky/.claude-skills/skills/product-team/agile-product-owner/
-```
-
-### Documentation
-
-```
-/Users/ricky/.claude-skills/docs/USAGE.md
-/Users/ricky/.claude-skills/docs/WORKFLOW.md
-/Users/ricky/.claude-skills/agents/CLAUDE.md
-```
 
 ---
 
