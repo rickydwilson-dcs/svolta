@@ -201,7 +201,7 @@ jobs:
   # =============================================================================
   # Gate Check: Summarizes required checks for branch protection
   # develop: quality + test + smoke (smoke on push only; PRs into develop skip it)
-  # staging: quality + visual-regression + e2e
+  # staging: quality + visual-regression + e2e (e2e on push only; PRs into staging skip it)
   # main: quality only (tests already validated in staging)
   # =============================================================================
   gate:
@@ -223,7 +223,8 @@ jobs:
       - name: Check required jobs (staging)
         if: github.ref == 'refs/heads/staging' || (github.event_name == 'pull_request' && github.base_ref == 'staging')
         run: |
-          if [[ "${{ needs.quality.result }}" != "success" ]] || [[ "${{ needs.visual-regression.result }}" != "success" ]] || [[ "${{ needs.e2e.result }}" != "success" ]]; then
+          # e2e runs on pushes to staging, not on PRs into it, so "skipped" is expected on a PR
+          if [[ "${{ needs.quality.result }}" != "success" ]] || [[ "${{ needs.visual-regression.result }}" != "success" ]] || [[ "${{ needs.e2e.result }}" != "success" && "${{ needs.e2e.result }}" != "skipped" ]]; then
             echo "Required checks failed for staging"
             exit 1
           fi
