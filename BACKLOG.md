@@ -43,15 +43,16 @@ _No open bugs_
 
 ### Email & Domain
 
-- [ ] Set up Resend for transactional email (magic link, notifications)
-  - Add and verify `svolta.app` domain in Resend
-  - Configure DNS records (SPF, DKIM, DMARC)
-  - Connect Resend SMTP to Supabase custom SMTP settings
-  - Apply branded magic link email template (`output/2026-03-14_magic-link-email-template.html`)
-- [ ] Set up Google Workspace for `svolta.app`
+- [x] Set up Resend for transactional email (magic link, notifications)
+  - Add and verify `email.svolta.app` domain in Resend
+  - Configure DNS records (SPF, DKIM, DMARC) on subdomain
+  - Connect Resend SMTP to Supabase (port 465, `noreply@email.svolta.app`)
+  - Apply branded confirm signup email template (`output/2026-03-14_confirm-signup-email-template.html`)
+- [x] Set up Google Workspace for `svolta.app`
   - Configure MX records for Google Workspace
-  - Create primary email address (e.g., `hello@svolta.app`)
-  - Ensure DNS changes don't conflict with Resend records
+  - Primary email: `ciao@svolta.app`
+  - DNS isolated to subdomain — no conflict with Resend
+- [x] Set up custom auth domain (`auth.svolta.app`) to replace Supabase URL in OAuth consent screen
 
 ---
 

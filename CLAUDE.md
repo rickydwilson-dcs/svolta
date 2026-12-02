@@ -65,6 +65,23 @@ Use `/deploy.changes` to commit and promote.
 
 ---
 
+## Dev Server Management
+
+- Before starting the dev server, check for port conflicts: `lsof -i :3000`
+- Kill stale dev servers before restarting — don't assume a port is free
+- If switching between branches or features, verify the right build is running on the expected port
+
+---
+
+## TypeScript / Next.js Conventions
+
+- Before committing any multi-file or generated changes, run `npx tsc --noEmit` and `npm run build` — if either fails, fix all errors first
+- When generating or editing components, verify all imports resolve to existing exported names before committing
+- `next/image` always requires `width`+`height` or `fill` with a positioned parent — never omit these props
+- Commit animation/motion dependencies and lockfile updates in the same commit as the components that use them
+
+---
+
 ## Tech Stack Reference
 
 ### Frontend
