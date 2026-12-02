@@ -58,3 +58,7 @@ tests/visual/report.html
 # They are self-hosted for reliability but regenerated on each install
 public/mediapipe/
 
+
+# Personal photos used as local test input (repo is public): never commit
+input/
+output/sessions/2026-03-14_watermark-options/*.jpg

@@ -27,7 +27,7 @@ If dirty, STOP: "You have uncommitted changes. Commit or stash before running th
 
 ## Phase 1: Review
 
-Run `/review.code` (full review, all 5 domains).
+Run `/review.code` (full review: the four universal reviewers plus any specialists that trigger).
 
 Wait for it to complete. Read the aggregated report to confirm findings were generated.
 
@@ -75,7 +75,7 @@ Present a final summary:
 ```
 Pipeline Complete
 
-Review:    [N] findings across 5 domains
+Review:    [N] findings across [M] reviewers
 Fixed:     [N] findings ([list IDs])
 Skipped:   [N] ([reasons])
 Failed:    [N] ([IDs + brief errors])

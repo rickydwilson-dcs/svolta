@@ -24,7 +24,7 @@ export function InstallAppBanner() {
           <h3 className="text-xl font-semibold text-text mb-2">
             Get svolta on your phone
           </h3>
-          <p className="text-text-secondary mb-4 max-w-md mx-auto">
+          <p className="text-text-secondary mb-4">
             Visit <span className="font-medium text-text">svolta.app</span> on your iPhone and tap
             Share → <span className="font-medium text-text">Add to Home Screen</span> for the full app experience.
           </p>
