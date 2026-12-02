@@ -551,8 +551,7 @@ This command may modify:
 
 ## Related Commands
 
-- `/commit.changes` - Commit changes following git workflow
-- `/create.pr` - Create pull request with updated documentation
+- `/deploy.changes` - Commit and promote through develop → staging → main
 - `/review.code` - Run code review (do this after updating docs)
 
 ## Related Documentation

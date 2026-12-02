@@ -22,64 +22,30 @@ Run `/review.code` (then `/fix.findings`). Svolta-specific review rules live in 
 
 ## Output Folder
 
-**IMPORTANT:** All agents MUST save their outputs, plans, and analysis to the `output/` folder.
+Plans, audits, review sessions and debug logs go in `output/`, not the repo root.
 
-### Location
+- **Command sessions:** `output/sessions/YYYY-MM-DD_description/`. `/review.code`, `/fix.findings`, `/plan.with.codex` and `/handoff` read and write here.
+- **One-off files:** `output/YYYY-MM-DD_description.md`
+- `output/` is tracked in git, so don't save secrets or customer data there.
 
-```
-output/
-```
-
-### Usage Rules
-
-1. **Always save to output/** - Plans, audits, analysis, debug logs, and session notes go here
-2. **Use date prefixes** - Format: `YYYY-MM-DD_description.md`
-3. **Descriptive names** - Include the task in the filename
-4. **Git-ignored** - All files are local-only (except README.md)
-
-### Examples
-
-```bash
-# Architecture planning
-output/2026-01-04_state-management-plan.md
-
-# Security audit
-output/2026-01-04_auth-audit.md
-
-# Code review
-output/2026-01-04_editor-store-review.md
-
-# Implementation plan
-output/2026-01-04_landing-page-implementation-plan.md
-
-# Debug logs
-output/2026-01-04_alignment-debug.log
-```
-
-### When to Save
-
-- **Planning agents:** Save implementation plans before execution
-- **Quality agents:** Save audit reports, code reviews, test results
-- **Architecture agents:** Save ADRs, diagrams, system designs
-- **Debug sessions:** Save logs, error traces, investigation notes
-
-See [output/README.md](output/README.md) for complete documentation.
+See [output/README.md](output/README.md) for the session layout.
 
 ---
 
 ## Available Slash Commands
 
-Use these commands throughout development:
+Project commands (`.claude/commands/`):
 
-| Command               | Description                                              |
-| --------------------- | -------------------------------------------------------- |
-| `/commit.changes`     | Commit following git workflow (develop → staging → main) |
-| `/create.pr`          | Create PR with auto-generated description                |
-| `/review.code`        | Analyze code for quality, security, performance          |
-| `/generate.tests`     | Generate comprehensive test cases                        |
-| `/audit.security`     | OWASP Top 10 scan + secrets detection                    |
-| `/audit.dependencies` | Check for outdated/vulnerable dependencies               |
-| `/update.docs`        | Auto-update README and CHANGELOG                         |
+| Command              | Description                                                       |
+| -------------------- | ----------------------------------------------------------------- |
+| `/deploy.changes`    | Gates, commit and push through develop → staging → main           |
+| `/review.fix.deploy` | `/review.code` → `/fix.findings` → `/deploy.changes` in one run   |
+| `/brief.me`          | Turn a rough description into a structured brief                  |
+| `/plan.with.codex`   | Dual-model plan review, synthesised into an implementation spec   |
+| `/plan.to.yolo`      | Turn an approved plan into a delegated implementation brief       |
+| `/update.docs`       | Bring docs, CLAUDE.md, README and CHANGELOG in line with the code |
+
+User-level commands also apply here, notably `/review.code`, `/fix.findings`, `/handoff`, `/prime` and `/investigate.this`.
 
 ---
 
@@ -95,7 +61,7 @@ develop → staging → main
 - **staging:** Pre-production testing
 - **main:** Production releases
 
-Use `/commit.changes` to commit with proper workflow.
+Use `/deploy.changes` to commit and promote.
 
 ---
 

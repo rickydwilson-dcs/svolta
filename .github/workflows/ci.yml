@@ -200,7 +200,7 @@ jobs:
 
   # =============================================================================
   # Gate Check: Summarizes required checks for branch protection
-  # develop: quality + test + smoke
+  # develop: quality + test + smoke (smoke on push only; PRs into develop skip it)
   # staging: quality + visual-regression + e2e
   # main: quality only (tests already validated in staging)
   # =============================================================================
@@ -213,7 +213,8 @@ jobs:
       - name: Check required jobs (develop)
         if: github.ref == 'refs/heads/develop' || (github.event_name == 'pull_request' && github.base_ref == 'develop')
         run: |
-          if [[ "${{ needs.quality.result }}" != "success" ]] || [[ "${{ needs.test.result }}" != "success" ]] || [[ "${{ needs.smoke.result }}" != "success" ]]; then
+          # smoke runs on pushes to develop, not on PRs into it, so "skipped" is expected on a PR
+          if [[ "${{ needs.quality.result }}" != "success" ]] || [[ "${{ needs.test.result }}" != "success" ]] || [[ "${{ needs.smoke.result }}" != "success" && "${{ needs.smoke.result }}" != "skipped" ]]; then
             echo "Required checks failed for develop"
             exit 1
           fi
