@@ -34,18 +34,18 @@ See [output/README.md](output/README.md) for the session layout.
 
 ## Available Slash Commands
 
-Project commands (`.claude/commands/`):
+`/review.fix.deploy` is a project command (`.claude/commands/`). The rest are global skills, which read this repo's settings from `.claude/deploy.md` and `.claude/update-docs.md`:
 
 | Command              | Description                                                       |
 | -------------------- | ----------------------------------------------------------------- |
 | `/deploy.changes`    | Gates, commit and push through develop → staging → main           |
-| `/review.fix.deploy` | `/review.code` → `/fix.findings` → `/deploy.changes` in one run   |
+| `/review.fix.deploy` | `/review.code` → `/fix.findings`, then you run `/deploy.changes`  |
 | `/brief.me`          | Turn a rough description into a structured brief                  |
 | `/plan.with.codex`   | Dual-model plan review, synthesised into an implementation spec   |
 | `/plan.to.yolo`      | Turn an approved plan into a delegated implementation brief       |
 | `/update.docs`       | Bring docs, CLAUDE.md, README and CHANGELOG in line with the code |
 
-User-level commands also apply here, notably `/review.code`, `/fix.findings`, `/handoff`, `/prime` and `/investigate.this`.
+Other global skills used here: `/review.code`, `/fix.findings`, `/handoff`, `/prime` and `/investigate.this`.
 
 ---
 
