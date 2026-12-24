@@ -1,6 +1,6 @@
 # Review → Fix → Deploy
 
-Autonomous pipeline that reviews the codebase, fixes findings, commits, and deploys — all in one command.
+Pipeline that reviews the codebase and fixes findings, then hands over to `/deploy.changes`.
 
 ## Arguments
 
@@ -58,15 +58,7 @@ If no changes were made (all findings were stale, skipped, or failed), inform th
 
 ## Phase 3: Deploy
 
-Run `/deploy.changes` to commit and push through develop → staging → main.
-
-`/deploy.changes` handles everything from here:
-
-1. Runs `/update.docs` to verify documentation
-2. Commits all uncommitted changes (the fixes from Phase 2)
-3. Runs pre-commit verification (`npm run type-check`, `npm run lint`, `npm run build`)
-4. Pushes through develop → staging → main with CI checks
-5. Uses `./scripts/deploy-to-production.sh` for the final main deployment
+`/deploy.changes` is a global skill that only the user can start. Give the Phase 4 report, then ask the user to type `/deploy.changes`. It verifies docs, commits the fixes from Phase 2 and promotes them as `.claude/deploy.md` declares.
 
 ## Phase 4: Report
 
@@ -79,17 +71,15 @@ Review:    [N] findings across [M] reviewers
 Fixed:     [N] findings ([list IDs])
 Skipped:   [N] ([reasons])
 Failed:    [N] ([IDs + brief errors])
-Committed: [commit SHA]
-Deployed:  develop → staging → main
+Next:      type /deploy.changes to commit and ship
 
 Session:   output/sessions/YYYY-MM-DD_code-review/
 ```
 
 ## Rules
 
-- **Fully autonomous** — no human checkpoints. The user opted in by running this command.
+- **One human checkpoint** — the user starts the deploy. Everything before it runs unattended.
 - **Never skip the review** — even if you think you know what's wrong, always run `/review.code` first for a fresh assessment.
-- **Never deploy failed fixes** — if `/fix.findings` reports failures, only the successful fixes are committed.
-- **Never force through CI failures** — if `/deploy.changes` encounters a CI failure, STOP and report.
+- **Never deploy failed fixes** — if `/fix.findings` reports failures, leave those out of the deploy.
 - **Clean working tree required** — refuse to start if there are uncommitted changes.
 - If any phase fails catastrophically, STOP immediately and report what happened. Do not attempt to recover automatically.
